@@ -83,7 +83,7 @@ while ($RResProyectos = mysqli_fetch_assoc($ResProyectos)) {
                             <td data-order="'.$RResProyectos["FechaFin"].'">'.($RResProyectos["FechaFin"]!=NULL ? fecha(date("Y-m-d", $RResProyectos["FechaFin"])) : '---').'</td>
                             <td data-order="'.$RResProyectos["FechaEntrega"].'">'.($RResProyectos["FechaEntrega"]!=NULL ? fecha(date("Y-m-d", $RResProyectos["FechaEntrega"])) : '---').'</td>
                             <td>'.($RResProyectos["Estatus"]!=NULL ? $RResProyectos["Estatus"] : '---').'</td>
-                            <td></td>
+                            <td><i class="fa-solid fa-money-check-dollar"></i></td>
                         </tr>';
 }
 $cadena.='      </tbody>

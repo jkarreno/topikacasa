@@ -27,11 +27,11 @@ header{
 }
 	header div{
 		width: 33%;
-		padding: 20px 0 20px 5px;
+		padding: 25px 0 20px 5px;
 		font-size: 40px;
 	}
 		header div img{
-			height: 40px;
+			height: 60px;
 		}
 		.menu_bar{
 			z-index: 1;

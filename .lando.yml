@@ -11,9 +11,15 @@ config:
   database: mysql:8.0
 
 services:
+  appserver:
+      ssl: true
+      sslExpose: true
+      overrides:
+        volumes:
+          - ../:/app-parent
 
   database:
-    portforward: 3306
+    portforward: 3309
 
 proxy:
 
