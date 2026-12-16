@@ -5,7 +5,7 @@ include("../conexion.php");
 include("../funciones.php");
 
 $ResProyecto = mysqli_fetch_array(mysqli_query($conn, "SELECT p.Id, p.NombreProyecto, p.FechaCreacion, p.FechaInicio, p.FechaFin, p.FechaEntrega, p.Estatus, 
-                                                            p.Descripcion, p.UbicacionMontaje, c.Nombre AS NombreCliente 
+                                                            p.Descripcion, p.UbicacionMontaje, c.Nombre AS NombreCliente, p.Montaje, p.Evento, p.Desmontaje
                                                         FROM proyectos p 
                                                         INNER JOIN clientes c ON p.IdCliente = c.Id 
                                                         WHERE p.Id='".$_POST["idproyecto"]."'"));
@@ -52,8 +52,21 @@ $cadena.='              <option value="0">Cancelado</option>
                     </select>
                 </div>
                 <div class="c30">
-                    <label class="l_form">Ubicación Montaje: </label>
+                    <label class="l_form">Ubicación Montaje (Sede): </label>
                     <input type="text" name="ubicacion_montaje" id="ubicacion_montaje" value="'.$ResProyecto["UbicacionMontaje"].'">
+                </div>
+                <div class="c30">
+                    <label class="l_form">Montaje:</label>
+                    <input type="date" name="montaje" id="montaje" value="'.($ResProyecto["Montaje"]!=NULL ? date("Y-m-d", $ResProyecto["Montaje"]) : '').'">
+                </div>
+
+                <div class="c30">
+                    <label class="l_form">Evento:</label>
+                    <input type="date" name="evento" id="evento" value="'.($ResProyecto["Evento"]!=NULL ? date("Y-m-d", $ResProyecto["Evento"]) : '').'">
+                </div>
+                <div class="c30">
+                    <label class="l_form">Desmontaje:</label>
+                    <input type="date" name="desmontaje" id="desmontaje" value="'.($ResProyecto["Desmontaje"]!=NULL ? date("Y-m-d", $ResProyecto["Desmontaje"]) : '').'">
                 </div>
                 <div class="c30"></div>
 

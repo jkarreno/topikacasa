@@ -4,7 +4,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 use Dotenv\Dotenv;
 
 // Cargar el archivo .env
-$dotenv = Dotenv::createImmutable(__DIR__.'/');
+$dotenv = Dotenv::createImmutable('/app-parent');
 $dotenv->load();
 
 
