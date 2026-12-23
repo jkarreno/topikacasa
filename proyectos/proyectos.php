@@ -33,11 +33,17 @@ if(isset($_POST["hacer"]))
         $nombre_proyecto = mysqli_real_escape_string($conn, $_POST["nombre_proyecto"]);
         $descripcion = mysqli_real_escape_string($conn, $_POST["descripcion"]);
         $ubicacion_montaje = mysqli_real_escape_string($conn, $_POST["ubicacion_montaje"]);
+        $montaje = mysqli_real_escape_string($conn, $_POST["montaje"]);
+        $desmontaje = mysqli_real_escape_string($conn, $_POST["desmontaje"]);
+        $evento = mysqli_real_escape_string($conn, $_POST["evento"]);
 
         $sql = "UPDATE proyectos SET NombreProyecto='".$nombre_proyecto."'";
         if(strtotime($fecha_entrega)!=NULL AND strtotime($fecha_entrega)!=0){ $sql.=", FechaEntrega='".strtotime($fecha_entrega)."'"; }
         if(strtotime($fecha_inicio)!=NULL AND strtotime($fecha_inicio)!=0){ $sql.=", FechaInicio='".strtotime($fecha_inicio)."'"; }
         if(strtotime($fecha_termino)!=NULL AND strtotime($fecha_termino)!=0){ $sql.=", FechaFin='".strtotime($fecha_termino)."'"; }
+        if(strtotime($montaje)!=NULL AND strtotime($montaje)!=0){ $sql.=", Montaje='".strtotime($montaje)."'"; }
+        if(strtotime($desmontaje)!=NULL AND strtotime($desmontaje)!=0){ $sql.=", Desmontaje='".strtotime($desmontaje)."'"; }
+        if(strtotime($evento)!=NULL AND strtotime($evento)!=0){ $sql.=", Evento='".strtotime($evento)."'"; }
         $sql.="                     , Estatus='".$estatus."', 
                                     Descripcion='".$descripcion."', 
                                     UbicacionMontaje='".$ubicacion_montaje."' 
@@ -83,7 +89,7 @@ while ($RResProyectos = mysqli_fetch_assoc($ResProyectos)) {
                             <td data-order="'.$RResProyectos["FechaFin"].'">'.($RResProyectos["FechaFin"]!=NULL ? fecha(date("Y-m-d", $RResProyectos["FechaFin"])) : '---').'</td>
                             <td data-order="'.$RResProyectos["FechaEntrega"].'">'.($RResProyectos["FechaEntrega"]!=NULL ? fecha(date("Y-m-d", $RResProyectos["FechaEntrega"])) : '---').'</td>
                             <td>'.($RResProyectos["Estatus"]!=NULL ? $RResProyectos["Estatus"] : '---').'</td>
-                            <td><i class="fa-solid fa-money-check-dollar"></i></td>
+                            <td>'.(permisos($_SESSION["perfil"], "cotiza.proyecto") ? '<a href="javascript:void(0)" onclick="cotizacion_proyecto('.$RResProyectos["Id"].')"><i class="fa-solid fa-money-check-dollar"></i></a>' : '').'</td>
                         </tr>';
 }
 $cadena.='      </tbody>
@@ -137,6 +143,16 @@ function ver_proyecto(idproyecto){
 	}).done (function ( info ){
 		$('#modal-body').html(info);
 	});
+}
+
+function cotizacion_proyecto(idproyecto){
+    $.ajax({
+                type: 'POST',
+                url : 'proyectos/cotizacion.php',
+                data: { idproyecto: idproyecto }
+    }).done (function ( info ){
+        $('#contenido').html(info);
+    });
 }
 
 
